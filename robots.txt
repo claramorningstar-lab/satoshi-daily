@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://claramorningstar-lab.github.io/satoshi-daily/sitemap.xml
