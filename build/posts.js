@@ -1,5 +1,5 @@
 /* ===== 1. LINK AFFILIATE: thay bằng link của bạn / replace with your affiliate links ===== */
-const LINKS={make:'https://www.make.com/',n8n:'https://n8n.io/',eleven:'https://elevenlabs.io/'};
+const LINKS={make:'https://www.make.com/en/register?pc=satoshidaily',n8n:'https://n8n.io/',eleven:'https://elevenlabs.io/'};
 
 /* ===== 2. BÀI VIẾT: thêm bài mới lên đầu danh sách. Mỗi mục là [tiếng Việt, English] ===== */
 const CATS={safety:['An toàn','Safety'],vietnam:['Việt Nam','Vietnam'],guide:['Hướng dẫn','Guides']};
