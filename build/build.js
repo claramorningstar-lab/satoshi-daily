@@ -2,6 +2,7 @@
 const fs=require('fs'),path=require('path'),D=__dirname,OUT=path.dirname(D);
 const SITE='https://claramorningstar-lab.github.io/satoshi-daily/'; // đổi khi có tên miền riêng
 const {LINKS,CATS,POSTS,TOOLS}=require('./posts.js');
+const {ART}=require('./art.js');
 const rd=f=>fs.readFileSync(path.join(D,f),'utf8'),LEAD='agent-wedding';
 const pick=(h,L)=>h.replace(/<span class="vi">([\s\S]*?)<\/span><span class="en">([\s\S]*?)<\/span>/g,(_,v,e)=>L?e:v);
 const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
@@ -11,9 +12,12 @@ const day=(s,L)=>{const[y,m,d]=s.split('-').map(Number);return L?`${d} ${M[m-1]}
 const url=(L,id)=>(L?'en/':'')+(id?(L?'':'bai/')+id+'.html':'');
 const posts=[...POSTS].sort((a,b)=>b.date.localeCompare(a.date));
 const flowers=Array.from({length:17},(_,i)=>{const a=Math.PI*(1+i/16),x=(320+210*Math.cos(a)).toFixed(1),y=(235+200*Math.sin(a)).toFixed(1);return `<circle cx="${x}" cy="${y}" r="${i%2?17:22}" fill="${['#e8590c','#fff','#ff9d5c'][i%3]}"/><circle cx="${x}" cy="${y}" r="6" fill="#ffb81c"/>`}).join('');
-const fig=(p,L)=>`<div class="fig c${p.c}${p.fig[L].length>8?' long':''}">${p.fig[L]}</div>`;
+const pic=(p,L,up,x='')=>`<img class="pic" src="${up}img/${p.id}.svg" width="800" height="450" alt="${esc(ART[p.id].alt[L])}"${x}>`;
+const fig=(p,L,up,x)=>ART[p.id]?pic(p,L,up,x):`<div class="fig c${p.c}${p.fig[L].length>8?' long':''}">${p.fig[L]}</div>`;
 const meta=(p,L)=>`<p class="meta"><b>${CATS[p.cat][L]}</b> · <time datetime="${p.date}">${day(p.date,L)}</time></p>`;
-const card=(p,L,up,x='')=>`<a class="card" href="${up}${url(L,p.id)}"${x}>${fig(p,L)}${meta(p,L)}<h3>${p.title[L]}</h3><p>${p.sum[L]}</p></a>`;
+const og=id=>fs.existsSync(path.join(OUT,'img',id+'.png'))?'img/'+id+'.png':'og.png';
+fs.mkdirSync(path.join(OUT,'img'),{recursive:true});for(const k in ART)fs.writeFileSync(path.join(OUT,'img',k+'.svg'),ART[k].svg);
+const card=(p,L,up,x='')=>`<a class="card" href="${up}${url(L,p.id)}"${x}>${fig(p,L,up,' loading="lazy"')}${meta(p,L)}<h3>${p.title[L]}</h3><p>${p.sum[L]}</p></a>`;
 function page(L,id,title,desc,main,extra=''){
   const up=(L||id)?'../':'',home=up+(L?'en/index.html':'index.html');
   const other=l=>up+(url(l,id)||'')+(id?'':'index.html');
@@ -34,7 +38,7 @@ function page(L,id,title,desc,main,extra=''){
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${SITE+url(L,id)}">
-<meta property="og:image" content="${SITE}og.png">
+<meta property="og:image" content="${SITE+og(id)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${up}icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -71,7 +75,7 @@ ${pick(rd('tools.html'),L).replace('<div id="tl"></div>',`<div id="tl">${tl}</di
 <script src="${up}home.js"></script>`);
   for(const p of posts){
     const u='../';
-    const ld=JSON.stringify({'@context':'https://schema.org','@type':p.cat==='guide'?'Article':'NewsArticle',headline:p.title[L],description:p.sum[L],datePublished:p.date,inLanguage:L?'en':'vi',image:SITE+'og.png',mainEntityOfPage:SITE+url(L,p.id),author:{'@type':'Organization',name:'Satoshi Daily',url:SITE},publisher:{'@type':'Organization',name:'Satoshi Daily'}}).replace(/</g,'\\u003c');
+    const ld=JSON.stringify({'@context':'https://schema.org','@type':p.cat==='guide'?'Article':'NewsArticle',headline:p.title[L],description:p.sum[L],datePublished:p.date,inLanguage:L?'en':'vi',image:SITE+og(p.id),mainEntityOfPage:SITE+url(L,p.id),author:{'@type':'Organization',name:'Satoshi Daily',url:SITE},publisher:{'@type':'Organization',name:'Satoshi Daily'}}).replace(/</g,'\\u003c');
     const src=p.src.length?`<div class="src"><b>${['Nguồn','Sources'][L]}</b><ul>${p.src.map(s=>`<li><a href="${s[1]}">${s[0]}</a></li>`).join('')}</ul></div>`:'';
     const rel=posts.filter(x=>x!==p).sort((a,b)=>(b.cat===p.cat)-(a.cat===p.cat)).slice(0,3);
     page(L,p.id,p.title[L]+' | Satoshi Daily',p.sum[L],
@@ -80,7 +84,7 @@ ${pick(rd('tools.html'),L).replace('<div id="tl"></div>',`<div id="tl">${tl}</di
 ${meta(p,L)}
 <h1>${p.title[L]}</h1>
 <p class="sum">${p.sum[L]}</p>
-${fig(p,L)}
+${fig(p,L,u)}
 ${p.body[L]}
 ${src}<a class="back" href="${u}${L?'en/':''}index.html#tools">${['Xem công cụ làm agent →','See agent-building tools →'][L]}</a>
 </article>
