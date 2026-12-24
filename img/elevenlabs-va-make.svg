@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Kịch bản trong bảng tính đi qua robot đang đọc vào micro rồi thành file âm thanh trong thư mục / A script in a spreadsheet passes through a robot at a microphone and lands as an audio file in a folder">
+<rect width="800" height="450" fill="#ffd96b"/><circle cx="400" cy="205" r="190" fill="#ffe9a8"/><path d="M0 385Q400 355 800 385V450H0Z" fill="#e8590c"/>
+<rect x="40" y="130" width="180" height="210" rx="12" fill="#6b3a1c"/><rect x="50" y="140" width="160" height="190" rx="6" fill="#fff"/><rect x="50" y="140" width="160" height="34" rx="6" fill="#e8590c"/>
+<rect x="60" y="186" width="84" height="12" rx="6" fill="#8a4a22"/><rect x="168" y="182" width="30" height="20" rx="5" fill="#ffb81c"/>
+<rect x="60" y="222" width="70" height="12" rx="6" fill="#8a4a22"/><rect x="168" y="218" width="30" height="20" rx="5" fill="#ffb81c"/>
+<rect x="60" y="258" width="90" height="12" rx="6" fill="#8a4a22"/><rect x="168" y="254" width="30" height="20" rx="5" fill="#d5dae0"/>
+<rect x="60" y="294" width="62" height="12" rx="6" fill="#8a4a22"/><rect x="168" y="290" width="30" height="20" rx="5" fill="#d5dae0"/>
+<path d="M236 235h40" stroke="#c93a00" stroke-width="12" stroke-linecap="round"/><path d="M270 214l26 21-26 21Z" fill="#c93a00"/>
+<g transform="translate(385 206) scale(0.9)"><ellipse cx="0" cy="206" rx="78" ry="10" fill="#b83f00"/>
+<path d="M-27 135v66M27 135v66" stroke="#5c6470" stroke-width="20" stroke-linecap="round"/><path d="M-54 48q-30 24-24 62" stroke="#8b95a1" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M54 48q26 26 44 26" stroke="#8b95a1" stroke-width="17" fill="none" stroke-linecap="round"/>
+<rect x="-58" y="12" width="116" height="138" rx="24" fill="#aeb6c0"/><path d="M-58 36a24 24 0 0 1 24-24h20v138h-20a24 24 0 0 1-24-24Z" fill="#8b95a1"/>
+<path d="M0-84v-26" stroke="#5c6470" stroke-width="6"/><circle cx="0" cy="-116" r="10" fill="#e8590c"/>
+<rect x="-67" y="-86" width="134" height="92" rx="30" fill="#d5dae0"/><rect x="-49" y="-68" width="98" height="54" rx="20" fill="#221711"/>
+<path d="M-29-38q8-13 16 0M11-38q8-13 16 0" stroke="#ffb81c" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+<ellipse cx="478" cy="404" rx="30" ry="9" fill="#43352c"/><path d="M478 402V208" stroke="#221711" stroke-width="9"/><rect x="461" y="150" width="34" height="62" rx="17" fill="#e8590c"/><path d="M461 172h34M461 188h34" stroke="#ffe9a8" stroke-width="4"/>
+<path d="M512 235h40" stroke="#c93a00" stroke-width="12" stroke-linecap="round"/><path d="M546 214l26 21-26 21Z" fill="#c93a00"/>
+<path d="M592 170a10 10 0 0 1 10-10h52l18 22h88a10 10 0 0 1 10 10v140H592Z" fill="#c93a00"/><rect x="612" y="128" width="136" height="130" rx="10" fill="#fff"/>
+<rect x="626" y="161.0" width="9" height="18" rx="4.5" fill="#e8590c"/>
+<rect x="642" y="150.0" width="9" height="40" rx="4.5" fill="#e8590c"/>
+<rect x="658" y="138.0" width="9" height="64" rx="4.5" fill="#e8590c"/>
+<rect x="674" y="153.0" width="9" height="34" rx="4.5" fill="#e8590c"/>
+<rect x="690" y="142.0" width="9" height="56" rx="4.5" fill="#e8590c"/>
+<rect x="706" y="157.0" width="9" height="26" rx="4.5" fill="#e8590c"/>
+<rect x="722" y="164.0" width="9" height="12" rx="4.5" fill="#e8590c"/>
+<rect x="584" y="214" width="194" height="126" rx="12" fill="#6b3a1c"/><circle cx="681" cy="277" r="32" fill="#ffb81c"/><path d="M672 260l26 17-26 17Z" fill="#221711"/>
+</svg>
