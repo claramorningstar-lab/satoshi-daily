@@ -1,6 +1,12 @@
 /* ===== 1. LINK AFFILIATE: thay bằng link của bạn / replace with your affiliate links ===== */
 const LINKS={make:'https://www.make.com/en/register?pc=satoshidaily',n8n:'https://n8n.io/',eleven:'https://try.elevenlabs.io/cjfbkqd68e4s'};
 
+/* Khung link aff tự hiện cuối mỗi bài. Được duyệt chương trình mới: thêm link vào LINKS và một dòng vào đây. */
+const AFF=[
+ {k:'make',n:'Make',t:['Nối các ứng dụng và tự động hóa việc lặp lại. Có gói miễn phí.','Connects your apps and automates repeat jobs. Has a free plan.']},
+ {k:'eleven',n:'ElevenLabs',t:['Biến chữ thành giọng đọc. Dùng cho video kiếm tiền thì cần gói trả phí.','Turns text into speech. Videos that earn money need a paid plan.']}
+];
+
 /* ===== 2. BÀI VIẾT: thêm bài mới lên đầu danh sách. Mỗi mục là [tiếng Việt, English] ===== */
 const CATS={news:['Tin mới','News'],safety:['An toàn','Safety'],vietnam:['Việt Nam','Vietnam'],guide:['Hướng dẫn','Guides']};
 const POSTS=[
@@ -72,4 +78,4 @@ const TOOLS=[
 {n:'ElevenLabs',k:'eleven',t:['Hợp với người làm nội dung. Tạo giọng đọc AI và agent biết nói chuyện.','Best for creators. It makes AI voice-overs and agents that can talk.'],p:['Dùng cho: lồng tiếng video, tổng đài trả lời khách.','Use it for: video narration, customer phone lines.']}
 ];
 
-module.exports={LINKS,CATS,POSTS,TOOLS};
+module.exports={LINKS,AFF,CATS,POSTS,TOOLS};

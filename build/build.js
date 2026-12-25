@@ -1,7 +1,7 @@
 // Chạy: node build/build.js  (sửa bài trong build/posts.js trước)
 const fs=require('fs'),path=require('path'),D=__dirname,OUT=path.dirname(D);
 const SITE='https://claramorningstar-lab.github.io/satoshi-daily/'; // đổi khi có tên miền riêng
-const {LINKS,CATS,POSTS,TOOLS}=require('./posts.js');
+const {LINKS,AFF,CATS,POSTS,TOOLS}=require('./posts.js');
 const {ART}=require('./art.js');
 const rd=f=>fs.readFileSync(path.join(D,f),'utf8');
 const pick=(h,L)=>h.replace(/<span class="vi">([\s\S]*?)<\/span><span class="en">([\s\S]*?)<\/span>/g,(_,v,e)=>L?e:v);
@@ -16,6 +16,8 @@ const fig=(p,L,up,x)=>ART[p.id]?pic(p,L,up,x):`<div class="fig c${p.c}${p.fig[L]
 const meta=(p,L)=>`<p class="meta"><b>${CATS[p.cat][L]}</b> · <time datetime="${p.date}">${day(p.date,L)}</time></p>`;
 const og=id=>fs.existsSync(path.join(OUT,'img',id+'.png'))?'img/'+id+'.png':'og.png';
 fs.mkdirSync(path.join(OUT,'img'),{recursive:true});for(const k in ART)fs.writeFileSync(path.join(OUT,'img',k+'.svg'),ART[k].svg);
+// Bài đã có sẵn link aff trong nội dung thì không lặp lại công cụ đó
+const aff=(p,L)=>{const T=AFF.filter(a=>!p.body[L].includes(LINKS[a.k]));return !T.length?'':`<aside class="aff"><h2>${['Công cụ để bắt đầu với AI agent','Tools to get started with AI agents'][L]}</h2><p class="note">${['Link tiếp thị liên kết: Satoshi Daily có thể nhận hoa hồng nếu bạn mua, bạn không phải trả thêm.','Affiliate links: Satoshi Daily may earn a commission if you buy, at no extra cost to you.'][L]}</p><ul>${T.map(a=>`<li><a rel="sponsored nofollow noopener" href="${LINKS[a.k]}">${a.n}</a><span>${a.t[L]}</span></li>`).join('')}</ul></aside>`};
 const card=(p,L,up,x='')=>`<a class="card" href="${up}${url(L,p.id)}"${x}>${fig(p,L,up,' loading="lazy"')}${meta(p,L)}<h3>${p.title[L]}</h3><p>${p.sum[L]}</p></a>`;
 function page(L,id,title,desc,main,extra=''){
   const up=(L||id)?'../':'',home=up+(L?'en/index.html':'index.html');
@@ -92,7 +94,7 @@ ${meta(p,L)}
 <p class="sum">${p.sum[L]}</p>
 ${fig(p,L,u)}
 ${p.body[L]}
-${src}<a class="back" href="${u}${L?'en/':''}index.html#tools">${['Xem công cụ làm agent →','See agent-building tools →'][L]}</a>
+${src}${aff(p,L)}<a class="back" href="${u}${L?'en/':''}index.html#tools">${['Xem công cụ làm agent →','See agent-building tools →'][L]}</a>
 </article>
 <section class="more"><h2>${['Đọc tiếp','Read next'][L]}</h2><div class="grid">${rel.map(x=>card(x,L,u)).join('')}</div></section></main>`,
 `<script type="application/ld+json">${ld}</script>\n`);
