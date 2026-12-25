@@ -3,15 +3,14 @@ const fs=require('fs'),path=require('path'),D=__dirname,OUT=path.dirname(D);
 const SITE='https://claramorningstar-lab.github.io/satoshi-daily/'; // đổi khi có tên miền riêng
 const {LINKS,CATS,POSTS,TOOLS}=require('./posts.js');
 const {ART}=require('./art.js');
-const rd=f=>fs.readFileSync(path.join(D,f),'utf8'),LEAD='agent-wedding';
+const rd=f=>fs.readFileSync(path.join(D,f),'utf8');
 const pick=(h,L)=>h.replace(/<span class="vi">([\s\S]*?)<\/span><span class="en">([\s\S]*?)<\/span>/g,(_,v,e)=>L?e:v);
 const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 const M='January February March April May June July August September October November December'.split(' ');
 const day=(s,L)=>{const[y,m,d]=s.split('-').map(Number);return L?`${d} ${M[m-1]} ${y}`:`${d}/${m}/${y}`};
 const url=(L,id)=>(L?'en/':'')+(id?(L?'':'bai/')+id+'.html':'');
-const posts=[...POSTS].sort((a,b)=>b.date.localeCompare(a.date));
-const flowers=Array.from({length:17},(_,i)=>{const a=Math.PI*(1+i/16),x=(320+210*Math.cos(a)).toFixed(1),y=(235+200*Math.sin(a)).toFixed(1);return `<circle cx="${x}" cy="${y}" r="${i%2?17:22}" fill="${['#e8590c','#fff','#ff9d5c'][i%3]}"/><circle cx="${x}" cy="${y}" r="6" fill="#ffb81c"/>`}).join('');
+const posts=[...POSTS].sort((a,b)=>b.date.localeCompare(a.date)),LEAD=posts[0].id; // tin nổi bật = bài mới nhất
 const pic=(p,L,up,x='')=>`<img class="pic" src="${up}img/${p.id}.svg" width="800" height="450" alt="${esc(ART[p.id].alt[L])}"${x}>`;
 const fig=(p,L,up,x)=>ART[p.id]?pic(p,L,up,x):`<div class="fig c${p.c}${p.fig[L].length>8?' long':''}">${p.fig[L]}</div>`;
 const meta=(p,L)=>`<p class="meta"><b>${CATS[p.cat][L]}</b> · <time datetime="${p.date}">${day(p.date,L)}</time></p>`;
@@ -38,9 +37,10 @@ function page(L,id,title,desc,main,extra=''){
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${SITE+url(L,id)}">
-<meta property="og:image" content="${SITE+og(id)}">
+<meta property="og:image" content="${SITE+og(id||LEAD)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${up}icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${up}icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${up}style.css">
@@ -48,7 +48,7 @@ ${extra}</head>
 <body>
 ${h}
 ${main}
-${pick(rd('footer.html'),L)}
+${pick(rd('footer.html'),L).replaceAll('{{up}}',up)}
 </body>
 </html>
 `;
@@ -56,7 +56,13 @@ ${pick(rd('footer.html'),L)}
 }
 for(const L of [0,1]){
   const up=L?'../':'';
-  const hero=pick(rd('hero.html'),L).replace(`href="#${LEAD}"`,`href="${up}${url(L,LEAD)}"`).replace('<g id="flowers"></g>',`<g>${flowers}</g>`);
+  const t=posts[0],href=up+url(L,t.id);
+  const hero=`<section class="hero" id="top"><div class="txt">
+<p class="when">${['Mới nhất','Latest'][L]} · <time datetime="${t.date}">${day(t.date,L)}</time></p>
+<h1><a href="${href}">${t.title[L]}</a></h1>
+<p>${t.sum[L]}</p>
+<a class="btn" href="${href}">${['Đọc bài','Read the story'][L]}</a>
+</div><a class="shot" href="${href}" tabindex="-1" aria-hidden="true">${ART[t.id]?`<img src="${up}img/${t.id}.svg" width="800" height="450" alt="">`:`<span class="fig c${t.c}">${t.fig[L]}</span>`}</a></section>`;
   const tl=TOOLS.map(t=>`<div class="tool"><h3>${t.n}</h3><p>${t.t[L]}</p><p>${t.p[L]}</p><a class="btn" rel="sponsored noopener" href="${LINKS[t.k]}">${['Xem','Visit'][L]} ${t.n}</a></div>`).join('\n');
   const cats=[['all',['Tất cả','All']],...Object.entries(CATS)].map(([k,v],i)=>`<button data-k="${k}" aria-pressed="${!i}">${v[L]}</button>`).join('');
   const cards=posts.map(p=>card(p,L,up,` data-cat="${p.cat}" data-t="${esc(norm([p.title[L],p.sum[L],p.body[L].replace(/<[^>]+>/g,' ')].join(' ')))}"${p.id===LEAD?' data-lead hidden':''}`)).join('\n');
@@ -64,7 +70,7 @@ for(const L of [0,1]){
 `<main>
 ${hero}
 <section class="sec" id="news"><div class="wrap">
-<h2>${['Tin AI agent mới nhất','Latest AI agent news'][L]}</h2>
+<div class="peek"><h2>${['Tin AI agent mới nhất','Latest AI agent news'][L]}</h2><span class="say">${['Hôm nay AI lại bày trò gì?','What is AI up to today?'][L]}</span><span class="shi"><img src="${up}img/to-shi/liec-xeo.svg" width="400" height="534" alt="${['Tô Shi, linh vật của Satoshi Daily, liếc xéo','Tô Shi, the Satoshi Daily mascot, giving a side-eye'][L]}"></span></div>
 <div class="bar"><input id="q" type="search" aria-label="${['Tìm bài viết','Search stories'][L]}" placeholder="${['Tìm bài viết','Search stories'][L]}"><div id="cats" role="group">${cats}</div></div>
 <div id="list">
 ${cards}
@@ -94,3 +100,9 @@ ${src}<a class="back" href="${u}${L?'en/':''}index.html#tools">${['Xem công c�
 }
 fs.writeFileSync(path.join(OUT,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[0,1].flatMap(L=>[`<url><loc>${SITE+url(L,'')}</loc><lastmod>${posts[0].date}</lastmod></url>`,...posts.map(p=>`<url><loc>${SITE+url(L,p.id)}</loc><lastmod>${p.date}</lastmod></url>`)]).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
+
+// Trang lỗi 404 (GitHub Pages tự dùng file này)
+fs.writeFileSync(path.join(OUT,'404.html'),`<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Không tìm thấy trang | Satoshi Daily</title><meta name="robots" content="noindex"><base href="${new URL(SITE).pathname}"><link rel="icon" href="icon.svg" type="image/svg+xml"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<body class="lost"><main><img src="img/to-shi/hoang-hot.svg" width="400" height="534" alt="Tô Shi hoảng hốt"><div><h1>Ơ, trang này bay về hành tinh khác rồi!</h1><p>Tô Shi tìm mãi không thấy. Link có thể bị gõ sai hoặc bài đã đổi địa chỉ.</p><p lang="en">This page has left the planet. The link may be mistyped or the story has moved.</p><a class="btn" href="index.html">Về trang chủ</a> <a class="btn" href="en/index.html" lang="en">English home</a></div></main></body></html>
+`);
