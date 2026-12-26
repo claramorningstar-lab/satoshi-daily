@@ -4,6 +4,7 @@ const SITE='https://claramorningstar-lab.github.io/satoshi-daily/'; // đổi kh
 const {LINKS,AFF,CATS,POSTS,TOOLS}=require('./posts.js');
 const {ART}=require('./art.js');
 const {COVER,FIG,TOOLIMG}=require('./real.js');
+const {PLACE,ad}=require('./ads.js');
 const rd=f=>fs.readFileSync(path.join(D,f),'utf8');
 const pick=(h,L)=>h.replace(/<span class="vi">([\s\S]*?)<\/span><span class="en">([\s\S]*?)<\/span>/g,(_,v,e)=>L?e:v);
 const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
@@ -14,6 +15,8 @@ const url=(L,id)=>(L?'en/':'')+(id?(L?'':'bai/')+id+'.html':'');
 const posts=[...POSTS].sort((a,b)=>b.date.localeCompare(a.date)),LEAD=posts[0].id; // tin nổi bật = bài mới nhất
 const pic=(p,L,up,x='')=>COVER[p.id]?`<img class="pic" src="${up}img/real/cover-${p.id}.jpg" width="1200" height="675" alt="${esc(COVER[p.id][L])}"${x}>`:`<img class="pic" src="${up}img/${p.id}.svg" width="800" height="450" alt="${esc(ART[p.id].alt[L])}"${x}>`;
 const real=(p,L,up)=>{const F=FIG[p.id];let n=0;return !F?p.body[L]:p.body[L].replace(/<h2>/g,m=>{const f=F[++n];return f?`<figure class="real"><img src="${up}img/real/${f[0]}.jpg" width="${f[1]}" height="${f[2]}" alt="${esc(f[3][L])}" loading="lazy"><figcaption>${f[3][L]}</figcaption></figure>${m}`:m})};
+// Chèn banner trước tiêu đề h2 ở giữa bài (tránh chỗ đã có ảnh); bài không có h2 thì đặt cuối bài
+const mid=(p,L,up)=>{const h=real(p,L,up),k=PLACE[p.id];if(!k)return h;const b=ad(k,L,up,'wide in'),c=(p.body[L].match(/<h2>/g)||[]).length,F=FIG[p.id]||{};let t=Math.max(2,Math.ceil(c/2));while(t<=c&&F[t])t++;if(t>c)return h+b;let n=0;return h.replace(/<h2>/g,m=>++n===t?b+m:m)};
 const fig=(p,L,up,x)=>ART[p.id]?pic(p,L,up,x):`<div class="fig c${p.c}${p.fig[L].length>8?' long':''}">${p.fig[L]}</div>`;
 const meta=(p,L)=>`<p class="meta"><b>${CATS[p.cat][L]}</b> · <time datetime="${p.date}">${day(p.date,L)}</time></p>`;
 const og=id=>COVER[id]?'img/real/cover-'+id+'.jpg':fs.existsSync(path.join(OUT,'img',id+'.png'))?'img/'+id+'.png':'og.png';
@@ -61,20 +64,24 @@ ${pick(rd('footer.html'),L).replaceAll('{{up}}',up)}
 for(const L of [0,1]){
   const up=L?'../':'';
   const t=posts[0],href=up+url(L,t.id);
-  const hero=`<section class="hero" id="top"><div class="txt">
-<p class="when">${['Mới nhất','Latest'][L]} · <time datetime="${t.date}">${day(t.date,L)}</time></p>
-<h1><a href="${href}">${t.title[L]}</a></h1>
-<p>${t.sum[L]}</p>
-<a class="btn" href="${href}">${['Đọc bài','Read the story'][L]}</a>
-</div><a class="shot" href="${href}" tabindex="-1" aria-hidden="true">${COVER[t.id]?`<img src="${up}img/real/cover-${t.id}.jpg" width="1200" height="675" alt="">`:ART[t.id]?`<img src="${up}img/${t.id}.svg" width="800" height="450" alt="">`:`<span class="fig c${t.c}">${t.fig[L]}</span>`}</a></section>`;
+  // Trang chủ kiểu báo: cột trái tin mới, giữa bài nổi bật + 2 tin, phải banner + hướng dẫn
+  const two=posts.filter(p=>p!==t&&p.cat==='news').slice(0,2),FRONT=[t,...two],guides=posts.filter(p=>p!==t&&p.cat==='guide').slice(0,3);
+  const row=p=>`<li><a href="${up}${url(L,p.id)}">${p.title[L]}</a><time datetime="${p.date}">${p.date.slice(8)*1}/${p.date.slice(5,7)*1}</time></li>`;
+  const row2=p=>`<li><a href="${up}${url(L,p.id)}">${p.title[L]}</a></li>`;
+  const hero=`<div class="front wrap" id="top">
+<section class="f-lead"><a href="${href}">${pic(t,L,up)}<div><p class="when">${CATS[t.cat][L]} · <time datetime="${t.date}">${day(t.date,L)}</time></p><h1>${t.title[L]}</h1><p>${t.sum[L]}</p></div></a>
+<div class="f-two">${two.map(p=>`<a class="card" href="${up}${url(L,p.id)}">${pic(p,L,up)}${meta(p,L)}<h3>${p.title[L]}</h3></a>`).join('')}</div></section>
+<section class="f-new"><h2>${['Vừa lên sóng','Just in'][L]}</h2><ul>${posts.filter(p=>!FRONT.includes(p)).slice(0,6).map(row).join('')}</ul><a class="all" href="#news">${['Xem tất cả bài','See all stories'][L]}</a></section>
+<div class="f-side">${PLACE.home?ad(PLACE.home,L,up,'tall')+ad(PLACE.home,L,up,'wide in'):''}<section><h2>${['Mới bắt đầu? Đọc ở đây','New here? Start with these'][L]}</h2><ul>${guides.map(row2).join('')}</ul></section></div>
+</div>`;
   const tl=TOOLS.map(t=>`<div class="tool"><img src="${up}img/real/${TOOLIMG[t.k]}.jpg" width="1200" height="800" alt="${['Giao diện','Screenshot of'][L]} ${t.n}" loading="lazy"><h3>${t.n}</h3><p>${t.t[L]}</p><p>${t.p[L]}</p><a class="btn" rel="sponsored noopener" href="${LINKS[t.k]}">${['Xem','Visit'][L]} ${t.n}</a></div>`).join('\n');
   const cats=[['all',['Tất cả','All']],...Object.entries(CATS)].map(([k,v],i)=>`<button data-k="${k}" aria-pressed="${!i}">${v[L]}</button>`).join('');
-  const cards=posts.map(p=>card(p,L,up,` data-cat="${p.cat}" data-t="${esc(norm([p.title[L],p.sum[L],p.body[L].replace(/<[^>]+>/g,' ')].join(' ')))}"${p.id===LEAD?' data-lead hidden':''}`)).join('\n');
+  const cards=posts.map(p=>card(p,L,up,` data-cat="${p.cat}" data-t="${esc(norm([p.title[L],p.sum[L],p.body[L].replace(/<[^>]+>/g,' ')].join(' ')))}"${FRONT.includes(p)?' data-lead hidden':''}`)).join('\n');
   page(L,'',['Satoshi Daily: tin AI agent mỗi ngày','Satoshi Daily: AI agent news'][L],['Tin tức, hướng dẫn và công cụ AI agent, viết dễ hiểu bằng tiếng Việt và tiếng Anh.','AI agent news, guides and tools in plain English and Vietnamese.'][L],
 `<main>
 ${hero}
 <section class="sec" id="news"><div class="wrap">
-<div class="peek"><h2>${['Tin AI agent mới nhất','Latest AI agent news'][L]}</h2><span class="say">${['Hôm nay AI lại bày trò gì?','What is AI up to today?'][L]}</span><span class="shi"><img src="${up}img/to-shi/liec-xeo.svg" width="400" height="534" alt="${['Tô Shi, linh vật của Satoshi Daily, liếc xéo','Tô Shi, the Satoshi Daily mascot, giving a side-eye'][L]}"></span></div>
+<div class="peek"><h2>${['Đọc thêm về AI agent','More AI agent stories'][L]}</h2><span class="say">${['Hôm nay AI lại bày trò gì?','What is AI up to today?'][L]}</span><span class="shi"><img src="${up}img/to-shi/liec-xeo.svg" width="400" height="534" alt="${['Tô Shi, linh vật của Satoshi Daily, liếc xéo','Tô Shi, the Satoshi Daily mascot, giving a side-eye'][L]}"></span></div>
 <div class="bar"><input id="q" type="search" aria-label="${['Tìm bài viết','Search stories'][L]}" placeholder="${['Tìm bài viết','Search stories'][L]}"><div id="cats" role="group">${cats}</div></div>
 <div id="list">
 ${cards}
@@ -89,15 +96,15 @@ ${pick(rd('tools.html'),L).replace('<div id="tl"></div>',`<div id="tl">${tl}</di
     const src=p.src.length?`<div class="src"><b>${['Nguồn','Sources'][L]}</b><ul>${p.src.map(s=>`<li><a href="${s[1]}">${s[0]}</a></li>`).join('')}</ul></div>`:'';
     const rel=posts.filter(x=>x!==p).sort((a,b)=>(b.cat===p.cat)-(a.cat===p.cat)).slice(0,3);
     page(L,p.id,p.title[L]+' | Satoshi Daily',p.sum[L],
-`<main><article id="post">
+`<main>${PLACE[p.id]?'<div class="withad">':''}<article id="post">
 <a class="back" href="${u}${L?'en/':''}index.html#news">${['← Tất cả tin','← All news'][L]}</a>
 ${meta(p,L)}
 <h1>${p.title[L]}</h1>
 <p class="sum">${p.sum[L]}</p>
 ${fig(p,L,u)}
-${real(p,L,u)}
+${mid(p,L,u)}
 ${src}${aff(p,L)}<a class="back" href="${u}${L?'en/':''}index.html#tools">${['Xem công cụ làm agent →','See agent-building tools →'][L]}</a>
-</article>
+</article>${PLACE[p.id]?ad(PLACE[p.id],L,u,'tall')+'</div>':''}
 <section class="more"><h2>${['Đọc tiếp','Read next'][L]}</h2><div class="grid">${rel.map(x=>card(x,L,u)).join('')}</div></section></main>`,
 `<script type="application/ld+json">${ld}</script>\n`);
   }
