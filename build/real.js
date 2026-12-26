@@ -7,7 +7,7 @@ const COVER={
 const FIG={
  'huong-dan-tidio':{
   2:['tidio-widget',1200,758,['Nút chat của Tidio nằm ở góc phải dưới, ngay trên website của họ. Khách sẽ thấy nút tương tự trên web của bạn. Ảnh: tidio.com, 27/12/2026.','Tidio’s chat button sits in the bottom-right corner of its own website. Visitors see a similar button on yours. Screenshot: tidio.com, 27 December 2026.']],
-  4:['tidio-pricing',1200,503,['Giá khi trả từng tháng. Ảnh: tidio.com, 27/12/2026.','Prices with monthly billing. Screenshot: tidio.com, 27 December 2026.']]},
+  5:['tidio-pricing',1200,503,['Giá khi trả từng tháng. Ảnh: tidio.com, 27/12/2026.','Prices with monthly billing. Screenshot: tidio.com, 27 December 2026.']]},
  'elevenlabs-va-make':{
   2:['elevenlabs-voices',1200,1105,['Danh sách giọng đọc để chọn và nghe thử. Ảnh: elevenlabs.io, 27/12/2026.','The list of voices you can pick and preview. Screenshot: elevenlabs.io, 27 December 2026.']],
   3:['make-builder',1200,805,['Mỗi vòng tròn trong Make là một ứng dụng hoặc một bước. Khung đỏ là AI agent. Ví dụ của Make trên make.com.','Each circle in Make is an app or a step. The red box marks the AI agent. Example shown by Make on make.com.']],
