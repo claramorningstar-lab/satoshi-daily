@@ -1,0 +1,19 @@
+// Ảnh chụp thật của công cụ. COVER: ảnh bìa theo id bài. FIG: ảnh chèn TRƯỚC tiêu đề h2 thứ n (tính từ 1) trong bài.
+const COVER={
+ 'huong-dan-tidio':['Trang giá của Tidio với nút chat ở góc phải, bên cạnh là Tô Shi','Tidio pricing page with its chat button in the corner, next to Tô Shi'],
+ 'elevenlabs-va-make':['Màn hình chọn giọng đọc của ElevenLabs và sơ đồ tự động hóa trong Make','The ElevenLabs voice list and an automation diagram in Make'],
+ 'what-is-an-agent':['Sơ đồ một AI agent trong Make đang nối với Notion và Google Docs','An AI agent in Make connected to Notion and Google Docs']
+};
+const FIG={
+ 'huong-dan-tidio':{
+  2:['tidio-widget',1200,758,['Nút chat của Tidio nằm ở góc phải dưới, ngay trên website của họ. Khách sẽ thấy nút tương tự trên web của bạn. Ảnh: tidio.com, 27/12/2026.','Tidio’s chat button sits in the bottom-right corner of its own website. Visitors see a similar button on yours. Screenshot: tidio.com, 27 December 2026.']],
+  4:['tidio-pricing',1200,503,['Giá khi trả từng tháng. Ảnh: tidio.com, 27/12/2026.','Prices with monthly billing. Screenshot: tidio.com, 27 December 2026.']]},
+ 'elevenlabs-va-make':{
+  2:['elevenlabs-voices',1200,1105,['Danh sách giọng đọc để chọn và nghe thử. Ảnh: elevenlabs.io, 27/12/2026.','The list of voices you can pick and preview. Screenshot: elevenlabs.io, 27 December 2026.']],
+  3:['make-builder',1200,805,['Mỗi vòng tròn trong Make là một ứng dụng hoặc một bước. Khung đỏ là AI agent. Ví dụ của Make trên make.com.','Each circle in Make is an app or a step. The red box marks the AI agent. Example shown by Make on make.com.']],
+  4:['make-pricing',1200,404,['Giá Make khi trả từng tháng. Ảnh: make.com, 27/12/2026.','Make prices with monthly billing. Screenshot: make.com, 27 December 2026.']]},
+ 'what-is-an-agent':{
+  2:['n8n-editor',1200,800,['Một agent trong n8n sau khi chạy: bước màu xanh là đã làm, bước màu xám là không làm vì cần người duyệt. Ví dụ của n8n trên n8n.io.','An agent in n8n after a run: green steps were done, the grey one was left for a person to approve. Example shown by n8n on n8n.io.']]}
+};
+const TOOLIMG={make:'make-builder',n8n:'n8n-editor',eleven:'elevenlabs-voices'};
+module.exports={COVER,FIG,TOOLIMG};

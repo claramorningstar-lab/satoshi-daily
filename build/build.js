@@ -3,6 +3,7 @@ const fs=require('fs'),path=require('path'),D=__dirname,OUT=path.dirname(D);
 const SITE='https://claramorningstar-lab.github.io/satoshi-daily/'; // đổi khi có tên miền riêng
 const {LINKS,AFF,CATS,POSTS,TOOLS}=require('./posts.js');
 const {ART}=require('./art.js');
+const {COVER,FIG,TOOLIMG}=require('./real.js');
 const rd=f=>fs.readFileSync(path.join(D,f),'utf8');
 const pick=(h,L)=>h.replace(/<span class="vi">([\s\S]*?)<\/span><span class="en">([\s\S]*?)<\/span>/g,(_,v,e)=>L?e:v);
 const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
@@ -11,10 +12,11 @@ const M='January February March April May June July August September October Nov
 const day=(s,L)=>{const[y,m,d]=s.split('-').map(Number);return L?`${d} ${M[m-1]} ${y}`:`${d}/${m}/${y}`};
 const url=(L,id)=>(L?'en/':'')+(id?(L?'':'bai/')+id+'.html':'');
 const posts=[...POSTS].sort((a,b)=>b.date.localeCompare(a.date)),LEAD=posts[0].id; // tin nổi bật = bài mới nhất
-const pic=(p,L,up,x='')=>`<img class="pic" src="${up}img/${p.id}.svg" width="800" height="450" alt="${esc(ART[p.id].alt[L])}"${x}>`;
+const pic=(p,L,up,x='')=>COVER[p.id]?`<img class="pic" src="${up}img/real/cover-${p.id}.jpg" width="1200" height="675" alt="${esc(COVER[p.id][L])}"${x}>`:`<img class="pic" src="${up}img/${p.id}.svg" width="800" height="450" alt="${esc(ART[p.id].alt[L])}"${x}>`;
+const real=(p,L,up)=>{const F=FIG[p.id];let n=0;return !F?p.body[L]:p.body[L].replace(/<h2>/g,m=>{const f=F[++n];return f?`<figure class="real"><img src="${up}img/real/${f[0]}.jpg" width="${f[1]}" height="${f[2]}" alt="${esc(f[3][L])}" loading="lazy"><figcaption>${f[3][L]}</figcaption></figure>${m}`:m})};
 const fig=(p,L,up,x)=>ART[p.id]?pic(p,L,up,x):`<div class="fig c${p.c}${p.fig[L].length>8?' long':''}">${p.fig[L]}</div>`;
 const meta=(p,L)=>`<p class="meta"><b>${CATS[p.cat][L]}</b> · <time datetime="${p.date}">${day(p.date,L)}</time></p>`;
-const og=id=>fs.existsSync(path.join(OUT,'img',id+'.png'))?'img/'+id+'.png':'og.png';
+const og=id=>COVER[id]?'img/real/cover-'+id+'.jpg':fs.existsSync(path.join(OUT,'img',id+'.png'))?'img/'+id+'.png':'og.png';
 fs.mkdirSync(path.join(OUT,'img'),{recursive:true});for(const k in ART)fs.writeFileSync(path.join(OUT,'img',k+'.svg'),ART[k].svg);
 // Bài đã có sẵn link aff trong nội dung thì không lặp lại công cụ đó
 const aff=(p,L)=>{const T=AFF.filter(a=>!p.body[L].includes(LINKS[a.k]));return !T.length?'':`<aside class="aff"><h2>${['Công cụ để bắt đầu với AI agent','Tools to get started with AI agents'][L]}</h2><p class="note">${['Link tiếp thị liên kết: Satoshi Daily có thể nhận hoa hồng nếu bạn mua, bạn không phải trả thêm.','Affiliate links: Satoshi Daily may earn a commission if you buy, at no extra cost to you.'][L]}</p><ul>${T.map(a=>`<li><a rel="sponsored nofollow noopener" href="${LINKS[a.k]}">${a.n}</a><span>${a.t[L]}</span></li>`).join('')}</ul></aside>`};
@@ -64,8 +66,8 @@ for(const L of [0,1]){
 <h1><a href="${href}">${t.title[L]}</a></h1>
 <p>${t.sum[L]}</p>
 <a class="btn" href="${href}">${['Đọc bài','Read the story'][L]}</a>
-</div><a class="shot" href="${href}" tabindex="-1" aria-hidden="true">${ART[t.id]?`<img src="${up}img/${t.id}.svg" width="800" height="450" alt="">`:`<span class="fig c${t.c}">${t.fig[L]}</span>`}</a></section>`;
-  const tl=TOOLS.map(t=>`<div class="tool"><h3>${t.n}</h3><p>${t.t[L]}</p><p>${t.p[L]}</p><a class="btn" rel="sponsored noopener" href="${LINKS[t.k]}">${['Xem','Visit'][L]} ${t.n}</a></div>`).join('\n');
+</div><a class="shot" href="${href}" tabindex="-1" aria-hidden="true">${COVER[t.id]?`<img src="${up}img/real/cover-${t.id}.jpg" width="1200" height="675" alt="">`:ART[t.id]?`<img src="${up}img/${t.id}.svg" width="800" height="450" alt="">`:`<span class="fig c${t.c}">${t.fig[L]}</span>`}</a></section>`;
+  const tl=TOOLS.map(t=>`<div class="tool"><img src="${up}img/real/${TOOLIMG[t.k]}.jpg" width="1200" height="800" alt="${['Giao diện','Screenshot of'][L]} ${t.n}" loading="lazy"><h3>${t.n}</h3><p>${t.t[L]}</p><p>${t.p[L]}</p><a class="btn" rel="sponsored noopener" href="${LINKS[t.k]}">${['Xem','Visit'][L]} ${t.n}</a></div>`).join('\n');
   const cats=[['all',['Tất cả','All']],...Object.entries(CATS)].map(([k,v],i)=>`<button data-k="${k}" aria-pressed="${!i}">${v[L]}</button>`).join('');
   const cards=posts.map(p=>card(p,L,up,` data-cat="${p.cat}" data-t="${esc(norm([p.title[L],p.sum[L],p.body[L].replace(/<[^>]+>/g,' ')].join(' ')))}"${p.id===LEAD?' data-lead hidden':''}`)).join('\n');
   page(L,'',['Satoshi Daily: tin AI agent mỗi ngày','Satoshi Daily: AI agent news'][L],['Tin tức, hướng dẫn và công cụ AI agent, viết dễ hiểu bằng tiếng Việt và tiếng Anh.','AI agent news, guides and tools in plain English and Vietnamese.'][L],
@@ -93,7 +95,7 @@ ${meta(p,L)}
 <h1>${p.title[L]}</h1>
 <p class="sum">${p.sum[L]}</p>
 ${fig(p,L,u)}
-${p.body[L]}
+${real(p,L,u)}
 ${src}${aff(p,L)}<a class="back" href="${u}${L?'en/':''}index.html#tools">${['Xem công cụ làm agent →','See agent-building tools →'][L]}</a>
 </article>
 <section class="more"><h2>${['Đọc tiếp','Read next'][L]}</h2><div class="grid">${rel.map(x=>card(x,L,u)).join('')}</div></section></main>`,

@@ -75,3 +75,5 @@ footer .btn{background:#ffb81c;color:#221711;margin-top:14px}
 .meet img{background:#ffb81c;border-radius:16px;padding:8px 6px 4px}
 @media(prefers-color-scheme:dark){.shi img{filter:drop-shadow(0 0 1px #fbf1e4) drop-shadow(0 0 1px #fbf1e4)}}
 .aff{margin:32px 0;padding:22px;border:1.5px solid var(--line);border-radius:14px}#post .aff h2{margin:0 0 6px;font-size:1.2rem}#post .aff .note{margin:0 0 14px;font-size:.9rem}#post .aff ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}#post .aff li{margin:0;padding:0}.aff li a{display:block;font-weight:800}
+
+.real{margin:26px 0}.real img{display:block;width:100%;height:auto;border-radius:10px;border:1.5px solid var(--line)}.real figcaption{margin-top:8px;font-size:14px;color:var(--mute)}.tool img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:top;border-radius:10px;border:1.5px solid var(--line)}
