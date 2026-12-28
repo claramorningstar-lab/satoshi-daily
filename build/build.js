@@ -17,7 +17,7 @@ const pic=(p,L,up,x='')=>COVER[p.id]?`<img class="pic" src="${up}img/real/cover-
 const real=(p,L,up)=>{const F=FIG[p.id];let n=0;return !F?p.body[L]:p.body[L].replace(/<h2>/g,m=>{const f=F[++n];return f?`<figure class="real"><img src="${up}img/real/${f[0]}.jpg" width="${f[1]}" height="${f[2]}" alt="${esc(f[3][L])}" loading="lazy"><figcaption>${f[3][L]}</figcaption></figure>${m}`:m})};
 // Chèn banner trước tiêu đề h2 ở giữa bài (tránh chỗ đã có ảnh); bài không có h2 thì đặt cuối bài
 const mid=(p,L,up)=>{const h=real(p,L,up),k=PLACE[p.id];if(!k)return h;const b=ad(k,L,up,'wide in'),c=(p.body[L].match(/<h2>/g)||[]).length,F=FIG[p.id]||{};let t=Math.max(2,Math.ceil(c/2));while(t<=c&&F[t])t++;if(t>c)return h+b;let n=0;return h.replace(/<h2>/g,m=>++n===t?b+m:m)};
-const fig=(p,L,up,x)=>ART[p.id]?pic(p,L,up,x):`<div class="fig c${p.c}${p.fig[L].length>8?' long':''}">${p.fig[L]}</div>`;
+const fig=(p,L,up,x)=>(COVER[p.id]||ART[p.id])?pic(p,L,up,x):`<div class="fig c${p.c}${p.fig[L].length>8?' long':''}">${p.fig[L]}</div>`;
 const meta=(p,L)=>`<p class="meta"><b>${CATS[p.cat][L]}</b> · <time datetime="${p.date}">${day(p.date,L)}</time></p>`;
 const og=id=>COVER[id]?'img/real/cover-'+id+'.jpg':fs.existsSync(path.join(OUT,'img',id+'.png'))?'img/'+id+'.png':'og.png';
 fs.mkdirSync(path.join(OUT,'img'),{recursive:true});for(const k in ART)fs.writeFileSync(path.join(OUT,'img',k+'.svg'),ART[k].svg);

@@ -1,10 +1,14 @@
 // Ảnh chụp thật của công cụ. COVER: ảnh bìa theo id bài. FIG: ảnh chèn TRƯỚC tiêu đề h2 thứ n (tính từ 1) trong bài.
 const COVER={
+ 'gamma-hay-canva':['Trang chủ và trang giá của Gamma, bên cạnh là Tô Shi uống cà phê','The Gamma home and pricing pages, next to Tô Shi with a coffee'],
  'huong-dan-tidio':['Trang giá của Tidio với nút chat ở góc phải, bên cạnh là Tô Shi','Tidio pricing page with its chat button in the corner, next to Tô Shi'],
  'elevenlabs-va-make':['Màn hình chọn giọng đọc của ElevenLabs và sơ đồ tự động hóa trong Make','The ElevenLabs voice list and an automation diagram in Make'],
  'what-is-an-agent':['Sơ đồ một AI agent trong Make đang nối với Notion và Google Docs','An AI agent in Make connected to Notion and Google Docs']
 };
 const FIG={
+ 'gamma-hay-canva':{
+  2:['gamma-home',1264,630,['Trang chủ Gamma với vài mẫu slide ở dưới. Ảnh: gamma.app, 28/12/2026.','The Gamma home page, with sample slides along the bottom. Screenshot: gamma.app, 28 December 2026.']],
+  3:['gamma-pricing',1200,470,['Giá Gamma bằng tiền Việt, tính theo tháng khi trả cả năm. Ảnh: gamma.app, 28/12/2026.','Gamma prices as shown in Vietnam, per month when billed yearly. Screenshot: gamma.app, 28 December 2026.']]},
  'huong-dan-tidio':{
   2:['tidio-widget',1200,758,['Nút chat của Tidio nằm ở góc phải dưới, ngay trên website của họ. Khách sẽ thấy nút tương tự trên web của bạn. Ảnh: tidio.com, 27/12/2026.','Tidio’s chat button sits in the bottom-right corner of its own website. Visitors see a similar button on yours. Screenshot: tidio.com, 27 December 2026.']],
   5:['tidio-pricing',1200,503,['Giá khi trả từng tháng. Ảnh: tidio.com, 27/12/2026.','Prices with monthly billing. Screenshot: tidio.com, 27 December 2026.']]},
