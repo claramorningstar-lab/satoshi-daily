@@ -82,8 +82,9 @@ const POSTS=[
 /* ===== 3. CÔNG CỤ / TOOLS ===== */
 const TOOLS=[
 {n:'Make',k:'make',t:['Hợp với người mới. Bạn nối các ứng dụng bằng sơ đồ kéo thả, không cần viết code.','Best for beginners. You connect apps on a drag-and-drop diagram, with no code.'],p:['Dùng cho: tự động đăng bài, gom đơn, báo cáo hằng ngày.','Use it for: scheduled posts, order collection, daily reports.']},
-{n:'n8n',k:'n8n',t:['Hợp với người thích tùy biến. Có thể tự cài trên máy chủ riêng miễn phí.','Best for tinkerers. You can host it on your own server for free.'],p:['Bản cloud từ €20/tháng khi trả theo năm, dùng thử 14 ngày.','Cloud starts at €20 a month billed yearly, with a 14-day trial.']},
-{n:'ElevenLabs',k:'eleven',t:['Hợp với người làm nội dung. Tạo giọng đọc AI và agent biết nói chuyện.','Best for creators. It makes AI voice-overs and agents that can talk.'],p:['Dùng cho: lồng tiếng video, tổng đài trả lời khách.','Use it for: video narration, customer phone lines.']}
+{n:'Chatbase',k:'chatbase',t:['Hợp với shop hay bị hỏi lặp lại. Bot đọc bảng giá, chính sách của bạn rồi trả lời khách.','Best for shops that hear the same questions. The bot reads your prices and policies, then answers customers.'],p:['Từ $40/tháng, dùng thử 7 ngày. <a href="bai/chatbase-cho-shop.html">Đọc hướng dẫn trước khi mua</a>.','From $40 a month, with a 7-day trial. <a href="chatbase-cho-shop.html">Read our guide first</a>.']},
+{n:'ElevenLabs',k:'eleven',t:['Hợp với người làm nội dung. Tạo giọng đọc AI và agent biết nói chuyện.','Best for creators. It makes AI voice-overs and agents that can talk.'],p:['Dùng cho: lồng tiếng video, tổng đài trả lời khách.','Use it for: video narration, customer phone lines.']},
+{n:'n8n',k:'n8n',t:['Hợp với người thích tùy biến. Có thể tự cài trên máy chủ riêng miễn phí.','Best for tinkerers. You can host it on your own server for free.'],p:['Bản cloud từ €20/tháng khi trả theo năm, dùng thử 14 ngày.','Cloud starts at €20 a month billed yearly, with a 14-day trial.']}
 ];
 
 module.exports={LINKS,AFF,CATS,POSTS,TOOLS};
