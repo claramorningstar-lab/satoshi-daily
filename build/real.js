@@ -1,5 +1,6 @@
 // Ảnh chụp thật của công cụ. COVER: ảnh bìa theo id bài. FIG: ảnh chèn TRƯỚC tiêu đề h2 thứ n (tính từ 1) trong bài.
 const COVER={
+ 'chatbase-cho-shop':['Tô Shi mệt mỏi cầm ly cà phê cạnh các tin nhắn hỏi size, hỏi ship và bảng giá gói Hobby $40 của Chatbase','A tired Tô Shi with coffee, next to customer messages in Vietnamese and the $40 Chatbase Hobby plan'],
  'ai-goi-dien':['Tô Shi hoảng hốt vì điện thoại reo, bên cạnh là Gemini đang nhận việc gọi điện','Tô Shi startled by a ringing phone, next to Gemini taking a request to make a call'],
  'gamma-hay-canva':['Trang chủ và trang giá của Gamma, bên cạnh là Tô Shi uống cà phê','The Gamma home and pricing pages, next to Tô Shi with a coffee'],
  'huong-dan-tidio':['Trang giá của Tidio với nút chat ở góc phải, bên cạnh là Tô Shi','Tidio pricing page with its chat button in the corner, next to Tô Shi'],
@@ -7,6 +8,9 @@ const COVER={
  'what-is-an-agent':['Sơ đồ một AI agent trong Make đang nối với Notion và Google Docs','An AI agent in Make connected to Notion and Google Docs']
 };
 const FIG={
+ 'chatbase-cho-shop':{
+  2:['chatbase-builder',1200,1278,['Chỗ cài bot: lời dặn, giới hạn, việc được phép làm. Ví dụ của Chatbase trên chatbase.com.','Setting up a bot: instructions, limits and what it may do. Example shown by Chatbase on chatbase.com.']],
+  3:['chatbase-credits',770,666,['Con số là credit tốn cho mỗi câu trả lời, tùy loại AI. Ảnh: tài liệu của Chatbase, 29/12/2026.','The number is the credits each reply costs, by AI model. Screenshot: Chatbase docs, 29 December 2026.']]},
  'ai-goi-dien':{
   2:['gemini-agent',1097,581,['Giao ba việc một lúc cho Gemini, việc đầu là gọi nhà thuốc hỏi giờ đóng cửa. Ảnh từ video của Google, 14/12/2026.','Three jobs handed to Gemini at once. The first is phoning a pharmacy about closing time. From a Google video, 14 December 2026.']],
   3:['gemini-help',658,400,['Những việc Gemini gọi giùm được, theo trang trợ giúp của Google. Ảnh chụp 29/12/2026.','What Gemini can phone about, from Google’s help page. Screenshot: 29 December 2026.']]},
