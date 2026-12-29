@@ -5,6 +5,10 @@ const {LINKS,AFF,CATS,POSTS,TOOLS}=require('./posts.js');
 const {ART}=require('./art.js');
 const {COVER,FIG,TOOLIMG}=require('./real.js');
 const {PLACE,ad}=require('./ads.js');
+const {SEO}=require('./seo.js');
+// Tiêu đề trên Google: gắn tên web khi còn đủ chỗ (60 ký tự)
+const gt=(p,L)=>{const t=SEO[p.id]?.t[L]||p.title[L];return (t+' | Satoshi Daily').length<=60?t+' | Satoshi Daily':t};
+const gd=(p,L)=>SEO[p.id]?.d?.[L]||p.sum[L];
 const rd=f=>fs.readFileSync(path.join(D,f),'utf8');
 const pick=(h,L)=>h.replace(/<span class="vi">([\s\S]*?)<\/span><span class="en">([\s\S]*?)<\/span>/g,(_,v,e)=>L?e:v);
 const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
@@ -93,9 +97,10 @@ ${pick(rd('tools.html'),L).replace('<div id="tl"></div>',`<div id="tl">${tl}</di
   for(const p of posts){
     const u='../';
     const ld=JSON.stringify({'@context':'https://schema.org','@type':p.cat==='guide'?'Article':'NewsArticle',headline:p.title[L],description:p.sum[L],datePublished:p.date,inLanguage:L?'en':'vi',image:SITE+og(p.id),mainEntityOfPage:SITE+url(L,p.id),author:{'@type':'Organization',name:'Satoshi Daily',url:SITE},publisher:{'@type':'Organization',name:'Satoshi Daily'}}).replace(/</g,'\\u003c');
+    const crumb=JSON.stringify({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Satoshi Daily',item:SITE+url(L,'')},{'@type':'ListItem',position:2,name:p.title[L]}]}).replace(/</g,'\\u003c');
     const src=p.src.length?`<div class="src"><b>${['Nguồn','Sources'][L]}</b><ul>${p.src.map(s=>`<li><a href="${s[1]}">${s[0]}</a></li>`).join('')}</ul></div>`:'';
     const rel=posts.filter(x=>x!==p).sort((a,b)=>(b.cat===p.cat)-(a.cat===p.cat)).slice(0,3);
-    page(L,p.id,p.title[L]+' | Satoshi Daily',p.sum[L],
+    page(L,p.id,gt(p,L),gd(p,L),
 `<main>${PLACE[p.id]?'<div class="withad">':''}<article id="post">
 <a class="back" href="${u}${L?'en/':''}index.html#news">${['← Tất cả tin','← All news'][L]}</a>
 ${meta(p,L)}
@@ -106,7 +111,7 @@ ${mid(p,L,u)}
 ${src}${aff(p,L)}<a class="back" href="${u}${L?'en/':''}index.html#tools">${['Xem công cụ làm agent →','See agent-building tools →'][L]}</a>
 </article>${PLACE[p.id]?ad(PLACE[p.id],L,u,'tall')+'</div>':''}
 <section class="more"><h2>${['Đọc tiếp','Read next'][L]}</h2><div class="grid">${rel.map(x=>card(x,L,u)).join('')}</div></section></main>`,
-`<script type="application/ld+json">${ld}</script>\n`);
+`<script type="application/ld+json">${ld}</script>\n<script type="application/ld+json">${crumb}</script>\n`);
   }
 }
 fs.writeFileSync(path.join(OUT,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[0,1].flatMap(L=>[`<url><loc>${SITE+url(L,'')}</loc><lastmod>${posts[0].date}</lastmod></url>`,...posts.map(p=>`<url><loc>${SITE+url(L,p.id)}</loc><lastmod>${p.date}</lastmod></url>`)]).join('\n')}\n</urlset>\n`);
