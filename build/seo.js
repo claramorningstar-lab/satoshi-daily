@@ -1,5 +1,6 @@
 // Tiêu đề và mô tả ngắn chỉ hiện trên Google. Tên bài trên trang vẫn lấy từ posts.js. [tiếng Việt, English]
 const SEO={
+'ai-goi-dien':{t:['AI gọi điện thay bạn: Gemini làm được gì, ở đâu?','Gemini can call businesses for you: how it works']},
 'gamma-hay-canva':{t:['Gamma hay Canva Cora: chọn cái nào để làm slide?','Gamma vs Canva Cora: which AI slide maker to pick?'],
  d:['So sánh Gamma và Canva Cora khi làm slide bằng AI: gói miễn phí được gì, chỗ nào dễ vấp, hợp với ai. Kèm khung đề bài chép là dùng được.','Gamma and Canva Cora compared for AI slides: what the free plans include, where each one trips you up, and a prompt template you can copy.']},
 'huong-dan-tidio':{t:['Tidio là gì? Cách dùng AI trả lời khách tự động','What is Tidio? A beginner’s guide to AI chat replies']},

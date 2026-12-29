@@ -1,11 +1,15 @@
 // Ảnh chụp thật của công cụ. COVER: ảnh bìa theo id bài. FIG: ảnh chèn TRƯỚC tiêu đề h2 thứ n (tính từ 1) trong bài.
 const COVER={
+ 'ai-goi-dien':['Tô Shi hoảng hốt vì điện thoại reo, bên cạnh là Gemini đang nhận việc gọi điện','Tô Shi startled by a ringing phone, next to Gemini taking a request to make a call'],
  'gamma-hay-canva':['Trang chủ và trang giá của Gamma, bên cạnh là Tô Shi uống cà phê','The Gamma home and pricing pages, next to Tô Shi with a coffee'],
  'huong-dan-tidio':['Trang giá của Tidio với nút chat ở góc phải, bên cạnh là Tô Shi','Tidio pricing page with its chat button in the corner, next to Tô Shi'],
  'elevenlabs-va-make':['Màn hình chọn giọng đọc của ElevenLabs và sơ đồ tự động hóa trong Make','The ElevenLabs voice list and an automation diagram in Make'],
  'what-is-an-agent':['Sơ đồ một AI agent trong Make đang nối với Notion và Google Docs','An AI agent in Make connected to Notion and Google Docs']
 };
 const FIG={
+ 'ai-goi-dien':{
+  2:['gemini-agent',1097,581,['Giao ba việc một lúc cho Gemini, việc đầu là gọi nhà thuốc hỏi giờ đóng cửa. Ảnh từ video của Google, 14/12/2026.','Three jobs handed to Gemini at once. The first is phoning a pharmacy about closing time. From a Google video, 14 December 2026.']],
+  3:['gemini-help',658,400,['Những việc Gemini gọi giùm được, theo trang trợ giúp của Google. Ảnh chụp 29/12/2026.','What Gemini can phone about, from Google’s help page. Screenshot: 29 December 2026.']]},
  'gamma-hay-canva':{
   2:['gamma-home',1264,630,['Trang chủ Gamma với vài mẫu slide ở dưới. Ảnh: gamma.app, 28/12/2026.','The Gamma home page, with sample slides along the bottom. Screenshot: gamma.app, 28 December 2026.']],
   3:['gamma-pricing',1200,470,['Giá Gamma bằng tiền Việt, tính theo tháng khi trả cả năm. Ảnh: gamma.app, 28/12/2026.','Gamma prices as shown in Vietnam, per month when billed yearly. Screenshot: gamma.app, 28 December 2026.']]},
