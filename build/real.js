@@ -27,5 +27,5 @@ const FIG={
  'what-is-an-agent':{
   2:['n8n-editor',1200,800,['Một agent trong n8n sau khi chạy: bước màu xanh là đã làm, bước màu xám là không làm vì cần người duyệt. Ví dụ của n8n trên n8n.io.','An agent in n8n after a run: green steps were done, the grey one was left for a person to approve. Example shown by n8n on n8n.io.']]}
 };
-const TOOLIMG={make:'make-builder',chatbase:'chatbase-tool',n8n:'n8n-editor',eleven:'elevenlabs-voices'};
+const TOOLIMG={make:'make-builder',chatbase:'chatbase-tool',systeme:'systeme-tool',n8n:'n8n-editor',eleven:'elevenlabs-voices'};
 module.exports={COVER,FIG,TOOLIMG};
