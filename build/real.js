@@ -1,5 +1,6 @@
 // Ảnh chụp thật của công cụ. COVER: ảnh bìa theo id bài. FIG: ảnh chèn TRƯỚC tiêu đề h2 thứ n (tính từ 1) trong bài.
 const COVER={
+ 'claude-chatgpt-gemini':['Tô Shi liếc nhìn ba thẻ giá của ChatGPT, Gemini và Claude','Tô Shi side-eyeing the price tags of ChatGPT, Gemini and Claude'],
  'chatbase-cho-shop':['Tô Shi mệt mỏi cầm ly cà phê cạnh các tin nhắn hỏi size, hỏi ship và bảng giá gói Hobby $40 của Chatbase','A tired Tô Shi with coffee, next to customer messages in Vietnamese and the $40 Chatbase Hobby plan'],
  'ai-goi-dien':['Tô Shi hoảng hốt vì điện thoại reo, bên cạnh là Gemini đang nhận việc gọi điện','Tô Shi startled by a ringing phone, next to Gemini taking a request to make a call'],
  'gamma-hay-canva':['Trang chủ và trang giá của Gamma, bên cạnh là Tô Shi uống cà phê','The Gamma home and pricing pages, next to Tô Shi with a coffee'],
@@ -8,6 +9,9 @@ const COVER={
  'what-is-an-agent':['Sơ đồ một AI agent trong Make đang nối với Notion và Google Docs','An AI agent in Make connected to Notion and Google Docs']
 };
 const FIG={
+ 'claude-chatgpt-gemini':{
+  3:['gemini-gia-vn',1210,440,['Giá Gemini ở Việt Nam, từ trái qua: Miễn phí, Plus, Pro, Ultra. Bản miễn phí có tạo ảnh và Deep Research. Ảnh: gemini.google, 31/12/2026.','Gemini prices as shown in Vietnam, in dong. Left to right: Free, Plus, Pro, Ultra. The free plan includes image creation and Deep Research. Screenshot: gemini.google, 31 December 2026.']],
+  4:['claude-gia',1080,470,['Claude chỉ có bản miễn phí rồi nhảy lên Pro. Giá $17 là khi trả cả năm. Ảnh: claude.com, 31/12/2026.','Claude goes from free straight to Pro. The $17 price needs a yearly payment. Screenshot: claude.com, 31 December 2026.']]},
  'chatbase-cho-shop':{
   2:['chatbase-builder',1200,1278,['Chỗ cài bot: lời dặn, giới hạn, việc được phép làm. Ví dụ của Chatbase trên chatbase.com.','Setting up a bot: instructions, limits and what it may do. Example shown by Chatbase on chatbase.com.']],
   3:['chatbase-credits',770,666,['Con số là credit tốn cho mỗi câu trả lời, tùy loại AI. Ảnh: tài liệu của Chatbase, 29/12/2026.','The number is the credits each reply costs, by AI model. Screenshot: Chatbase docs, 29 December 2026.']]},
