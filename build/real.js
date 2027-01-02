@@ -1,5 +1,7 @@
 // Ảnh chụp thật của công cụ. COVER: ảnh bìa theo id bài. FIG: ảnh chèn TRƯỚC tiêu đề h2 thứ n (tính từ 1) trong bài.
 const COVER={
+ 'ai-tu-gui-email':['Tô Shi hoảng hốt khi thấy một email đã tự gửi đi','Tô Shi shocked to see an email that sent itself'],
+ 'plaud-lo-ghi-am':['Tô Shi mệt mỏi bên máy ghi âm và ổ khóa bị mở','A tired Tô Shi next to a voice recorder and an open lock'],
  'claude-chatgpt-gemini':['Tô Shi liếc nhìn ba thẻ giá của ChatGPT, Gemini và Claude','Tô Shi side-eyeing the price tags of ChatGPT, Gemini and Claude'],
  'chatbase-cho-shop':['Tô Shi mệt mỏi cầm ly cà phê cạnh các tin nhắn hỏi size, hỏi ship và bảng giá gói Hobby $40 của Chatbase','A tired Tô Shi with coffee, next to customer messages in Vietnamese and the $40 Chatbase Hobby plan'],
  'ai-goi-dien':['Tô Shi hoảng hốt vì điện thoại reo, bên cạnh là Gemini đang nhận việc gọi điện','Tô Shi startled by a ringing phone, next to Gemini taking a request to make a call'],
@@ -9,6 +11,10 @@ const COVER={
  'what-is-an-agent':['Sơ đồ một AI agent trong Make đang nối với Notion và Google Docs','An AI agent in Make connected to Notion and Google Docs']
 };
 const FIG={
+ 'ai-tu-gui-email':{
+  3:['google-linked-apps',834,470,['Trang trợ giúp của Google có nút xem các ứng dụng đang nối với tài khoản của bạn. Ảnh chụp 2/1/2027.','Google’s help page, shown in Vietnamese, has a button that lists the apps linked to your account. Screenshot: 2 January 2027.']]},
+ 'plaud-lo-ghi-am':{
+  2:['plaud-notice',700,640,['Thông báo chính thức của Plaud, cập nhật 31/12/2026. Ảnh: security.plaud.ai.','Plaud’s official notice, updated 31 December 2026. Screenshot: security.plaud.ai.']]},
  'claude-chatgpt-gemini':{
   3:['gemini-gia-vn',1210,440,['Giá Gemini ở Việt Nam, từ trái qua: Miễn phí, Plus, Pro, Ultra. Bản miễn phí có tạo ảnh và Deep Research. Ảnh: gemini.google, 31/12/2026.','Gemini prices as shown in Vietnam, in dong. Left to right: Free, Plus, Pro, Ultra. The free plan includes image creation and Deep Research. Screenshot: gemini.google, 31 December 2026.']],
   4:['claude-gia',1080,470,['Claude chỉ có bản miễn phí rồi nhảy lên Pro. Giá $17 là khi trả cả năm. Ảnh: claude.com, 31/12/2026.','Claude goes from free straight to Pro. The $17 price needs a yearly payment. Screenshot: claude.com, 31 December 2026.']]},
