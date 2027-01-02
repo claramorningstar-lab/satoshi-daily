@@ -1,12 +1,13 @@
 /* ===== 1. LINK AFFILIATE: thay bằng link của bạn / replace with your affiliate links ===== */
-const LINKS={make:'https://www.make.com/en/register?pc=satoshidaily',n8n:'https://n8n.io/',eleven:'https://try.elevenlabs.io/cjfbkqd68e4s',chatbase:'https://link.chatbase.com/thu-ngo',systeme:'https://systeme.io/?sa=sa0289934350867ac0b69a4f10d768f13b4b6eef19'};
+const LINKS={make:'https://www.make.com/en/register?pc=satoshidaily',n8n:'https://n8n.io/',eleven:'https://try.elevenlabs.io/cjfbkqd68e4s',chatbase:'https://link.chatbase.com/thu-ngo',systeme:'https://systeme.io/?sa=sa0289934350867ac0b69a4f10d768f13b4b6eef19',higgsfield:'https://higgsfield.ai?fpr=thu-8b5ea3'};
 
 /* Khung link aff tự hiện cuối mỗi bài. Được duyệt chương trình mới: thêm link vào LINKS và một dòng vào đây. */
 const AFF=[
  {k:'make',n:'Make',t:['Nối các ứng dụng và tự động hóa việc lặp lại. Có gói miễn phí.','Connects your apps and automates repeat jobs. Has a free plan.']},
  {k:'eleven',n:'ElevenLabs',t:['Biến chữ thành giọng đọc. Dùng cho video kiếm tiền thì cần gói trả phí.','Turns text into speech. Videos that earn money need a paid plan.']},
  {k:'chatbase',n:'Chatbase',t:['Bot đọc tài liệu của bạn rồi trả lời khách. Dùng thử 7 ngày, sau đó từ $40/tháng.','A bot that reads your documents and answers customers. 7-day trial, then from $40 a month.']},
- {k:'systeme',n:'Systeme.io',t:['Làm trang bán hàng, khóa học và gửi email ở một chỗ. Có gói miễn phí cho 2.000 khách.','Sales pages, courses and email in one place. Free plan for up to 2,000 contacts.']}
+ {k:'systeme',n:'Systeme.io',t:['Làm trang bán hàng, khóa học và gửi email ở một chỗ. Có gói miễn phí cho 2.000 khách.','Sales pages, courses and email in one place. Free plan for up to 2,000 contacts.']},
+ {k:'higgsfield',n:'Higgsfield',t:['Làm video và ảnh quảng cáo từ sản phẩm của bạn. Gói trả phí từ $19/tháng.','Turns your product into video and image ads. Paid plans from $19 a month.']}
 ];
 
 /* ===== 2. BÀI VIẾT: thêm bài mới lên đầu danh sách. Mỗi mục là [tiếng Việt, English] ===== */
@@ -89,6 +90,7 @@ const TOOLS=[
 {n:'Chatbase',k:'chatbase',t:['Hợp với shop hay bị hỏi lặp lại. Bot đọc bảng giá, chính sách của bạn rồi trả lời khách.','Best for shops that hear the same questions. The bot reads your prices and policies, then answers customers.'],p:['Từ $40/tháng, dùng thử 7 ngày. <a href="bai/chatbase-cho-shop.html">Đọc hướng dẫn trước khi mua</a>.','From $40 a month, with a 7-day trial. <a href="chatbase-cho-shop.html">Read our guide first</a>.']},
 {n:'ElevenLabs',k:'eleven',t:['Hợp với người làm nội dung. Tạo giọng đọc AI và agent biết nói chuyện.','Best for creators. It makes AI voice-overs and agents that can talk.'],p:['Dùng cho: lồng tiếng video, tổng đài trả lời khách.','Use it for: video narration, customer phone lines.']},
 {n:'Systeme.io',k:'systeme',t:['Hợp với người bán khóa học, sách điện tử. Làm trang bán hàng, blog và gửi email ở một chỗ.','Best for selling courses and e-books. Sales pages, a blog and email in one place.'],p:['Miễn phí tới 2.000 khách trong danh sách. Gói trả phí từ $17/tháng.','Free for up to 2,000 contacts. Paid plans start at $17 a month.']},
+{n:'Higgsfield',k:'higgsfield',t:['Hợp với shop thời trang, mỹ phẩm cần video quảng cáo mà chưa quay được. Đưa sản phẩm vào, chọn mẫu, AI dựng video.','Best for fashion and beauty shops that need video ads without a shoot. Add your product, pick a template, and the AI makes the video.'],p:['Từ $19/tháng cho 270 credit. Gói miễn phí có thể dính logo lên video.','From $19 a month for 270 credits. Videos on the free plan can carry a watermark.']},
 {n:'n8n',k:'n8n',t:['Hợp với người thích tùy biến. Có thể tự cài trên máy chủ riêng miễn phí.','Best for tinkerers. You can host it on your own server for free.'],p:['Bản cloud từ €20/tháng khi trả theo năm, dùng thử 14 ngày.','Cloud starts at €20 a month billed yearly, with a 14-day trial.']}
 ];
 
